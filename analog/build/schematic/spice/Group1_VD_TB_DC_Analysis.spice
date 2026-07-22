@@ -1,0 +1,28 @@
+** sch_path: /home/sidney/magic_fetus_Analog_Bootcamp/analog/schematics/Group1_VD_TB_DC_Analysis.sch
+**.subckt Group1_VD_TB_DC_Analysis
+x1 net1 Vout Group1_VoltageDivider
+V_sweep net1 GND 0
+**** begin user architecture code
+
+.op
+.control
+save all
+dc V_sweep 0.00 5.00 0.1
+plot v(Vout)
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  Group1_VoltageDivider.sym # of pins=2
+** sym_path: /home/sidney/magic_fetus_Analog_Bootcamp/analog/schematics/Group1_VoltageDivider.sym
+** sch_path: /home/sidney/magic_fetus_Analog_Bootcamp/analog/schematics/Group1_VoltageDivider.sch
+.subckt Group1_VoltageDivider Vin Vout
+*.ipin Vin
+*.opin Vout
+R1 Vin Vout 10k m=1
+R2 Vout GND 10k m=1
+.ends
+
+.GLOBAL GND
+.end
